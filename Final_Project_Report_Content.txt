@@ -1,0 +1,134 @@
+FINAL PROJECT REPORT
+Digital Hospital Management System (SQLite)
+
+1. Project Definition and Objective
+This project implements a normalized SQLite database for a Digital Hospital Management System. The goal is to manage users, doctors, patients, appointments, medical records, and payments while ensuring referential integrity and realistic healthcare workflows.
+
+2. Scope
+- Manage patient and doctor identities
+- Organize doctors by departments
+- Schedule appointments
+- Store medical records for visits
+- Track payment status for appointments
+
+3. Database Choice
+Category: Database of your choice (Hospital domain)
+Platform: SQLite (SQLiteStudio compatible)
+
+4. Table List
+- Users
+- Departments
+- Doctors
+- Patients
+- Appointments
+- MedicalRecords
+- Payments
+
+5. Attribute Domains (Data Types and Rules)
+Users
+- user_id: INTEGER, PK, AUTOINCREMENT
+- username: TEXT, NOT NULL, UNIQUE
+- email: TEXT, NOT NULL, UNIQUE
+- password_hash: TEXT, NOT NULL
+- role: TEXT, CHECK('patient','doctor','admin')
+- phone_number: TEXT, NOT NULL, UNIQUE
+- created_at: TEXT, DEFAULT CURRENT_TIMESTAMP
+
+Departments
+- department_id: INTEGER, PK, AUTOINCREMENT
+- department_name: TEXT, NOT NULL, UNIQUE
+
+Doctors
+- doctor_id: INTEGER, PK, AUTOINCREMENT
+- user_id: INTEGER, FK -> Users.user_id, NOT NULL, UNIQUE
+- department_id: INTEGER, FK -> Departments.department_id, NOT NULL
+- license_number: TEXT, NOT NULL, UNIQUE
+- years_of_experience: INTEGER, CHECK >= 0
+
+Patients
+- patient_id: INTEGER, PK, AUTOINCREMENT
+- user_id: INTEGER, FK -> Users.user_id, NOT NULL, UNIQUE
+- blood_group: TEXT, CHECK valid blood groups
+- emergency_contact: TEXT
+
+Appointments
+- appointment_id: INTEGER, PK, AUTOINCREMENT
+- patient_id: INTEGER, FK -> Patients.patient_id
+- doctor_id: INTEGER, FK -> Doctors.doctor_id
+- appointment_date: TEXT (YYYY-MM-DD)
+- appointment_time: TEXT (HH:MM)
+- reason: TEXT
+- status: TEXT, CHECK('pending','accepted','rejected','completed')
+- created_at: TEXT, DEFAULT CURRENT_TIMESTAMP
+- UNIQUE(patient_id, doctor_id, appointment_date, appointment_time)
+
+MedicalRecords
+- record_id: INTEGER, PK, AUTOINCREMENT
+- appointment_id: INTEGER, FK -> Appointments.appointment_id, UNIQUE
+- diagnosis: TEXT, NOT NULL
+- prescription: TEXT
+- notes: TEXT
+- recorded_at: TEXT, DEFAULT CURRENT_TIMESTAMP
+
+Payments
+- payment_id: INTEGER, PK, AUTOINCREMENT
+- appointment_id: INTEGER, FK -> Appointments.appointment_id, UNIQUE
+- amount: REAL, CHECK >= 0
+- payment_method: TEXT, CHECK('cash','card','online')
+- payment_status: TEXT, CHECK('unpaid','paid','refunded')
+- paid_at: TEXT
+
+6. Relationships and Referential Integrity
+- Users 1:1 Doctors (doctor profile extends a user account)
+- Users 1:1 Patients (patient profile extends a user account)
+- Departments 1:M Doctors
+- Doctors 1:M Appointments
+- Patients 1:M Appointments
+- Appointments 1:1 MedicalRecords
+- Appointments 1:1 Payments
+
+Foreign key actions:
+- ON DELETE CASCADE for dependent transactional records where parent removal should remove child records
+- ON DELETE RESTRICT for Departments to prevent deleting active department references
+
+7. Normalization Summary
+Unnormalized concern:
+- Doctor specialty/department repeated across rows could create update anomalies.
+
+After normalization:
+- Department moved into separate Departments table (3NF).
+- Appointment, payment, and medical record details separated by function.
+- Repeating groups removed and keys defined for entity identity.
+
+Benefits:
+- Reduces data redundancy
+- Prevents update/insert/delete anomalies
+- Improves integrity and reporting quality
+
+8. SQL Scripts Included
+All scripts are in digitalhospital.sql:
+- DDL (CREATE TABLE)
+- Constraints and indexes
+- Sample INSERT data
+- 4 use-case queries (SELECT and UPDATE)
+
+9. Use Case Scenarios
+Use Case 1:
+Patient retrieves all appointment details with doctor and department information.
+
+Use Case 2:
+Admin/reception counts appointments per doctor for planning workload.
+
+Use Case 3:
+Finance team retrieves department-wise paid revenue.
+
+Use Case 4:
+Reception updates an appointment to completed and marks payment as paid.
+
+10. Tools and Practical Work
+- Database tool: SQLiteStudio
+- SQL execution: create schema, insert sample data, run retrieval and update queries
+- Evidence: screenshots of create tables, inserts, and query outputs
+
+11. Conclusion
+The system provides a realistic and normalized hospital data model in SQLite and demonstrates practical CRUD/reporting operations aligned with final project requirements.

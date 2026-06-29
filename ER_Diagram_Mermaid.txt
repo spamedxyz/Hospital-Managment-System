@@ -1,0 +1,67 @@
+erDiagram
+    USERS ||--|| DOCTORS : "is doctor profile"
+    USERS ||--|| PATIENTS : "is patient profile"
+    DEPARTMENTS ||--o{ DOCTORS : "has"
+    DOCTORS ||--o{ APPOINTMENTS : "attends"
+    PATIENTS ||--o{ APPOINTMENTS : "books"
+    APPOINTMENTS ||--|| MEDICALRECORDS : "creates"
+    APPOINTMENTS ||--|| PAYMENTS : "generates"
+
+    USERS {
+        INTEGER user_id PK
+        TEXT username
+        TEXT email
+        TEXT password_hash
+        TEXT role
+        TEXT phone_number
+        TEXT created_at
+    }
+
+    DEPARTMENTS {
+        INTEGER department_id PK
+        TEXT department_name
+    }
+
+    DOCTORS {
+        INTEGER doctor_id PK
+        INTEGER user_id FK
+        INTEGER department_id FK
+        TEXT license_number
+        INTEGER years_of_experience
+    }
+
+    PATIENTS {
+        INTEGER patient_id PK
+        INTEGER user_id FK
+        TEXT blood_group
+        TEXT emergency_contact
+    }
+
+    APPOINTMENTS {
+        INTEGER appointment_id PK
+        INTEGER patient_id FK
+        INTEGER doctor_id FK
+        TEXT appointment_date
+        TEXT appointment_time
+        TEXT reason
+        TEXT status
+        TEXT created_at
+    }
+
+    MEDICALRECORDS {
+        INTEGER record_id PK
+        INTEGER appointment_id FK
+        TEXT diagnosis
+        TEXT prescription
+        TEXT notes
+        TEXT recorded_at
+    }
+
+    PAYMENTS {
+        INTEGER payment_id PK
+        INTEGER appointment_id FK
+        REAL amount
+        TEXT payment_method
+        TEXT payment_status
+        TEXT paid_at
+    }

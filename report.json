@@ -1,0 +1,14 @@
+{
+    "chills": true,
+    "diastole": 74,
+    "systole": 78,
+    "heartRate": 65,
+    "respirationRate": 20,
+    "spo2": 95,
+    "bloodGroup": "O+",
+    "temperature": 37,
+    "ambulation": false,
+    "feverHistory": "Yes",
+    "bmi": 24.7,
+    "fio2": 78
+}

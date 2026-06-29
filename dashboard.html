@@ -1,0 +1,178 @@
+<main class="dashboard-container">
+    <link rel="stylesheet" href="dashboard.css">
+
+    <nav class="sidebar" role="navigation" aria-label="Main navigation">
+        <ul class="nav-list">
+            <div class="logo-container">
+                <img src="https://cdn.builder.io/api/v1/image/assets/TEMP/23092ab55f766e181abb6964d0b3f22313a23369777c962ca5f52dc602ae1377?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" alt="Digital Hospital Logo" class="logo" />
+                <span class="brand-name">Digital Hospital</span>
+              </div>
+            <li><a href="#dashboard" class="nav-item active">Dashboard</a></li>
+            <li><a href="treatements.html" class="nav-item">Treatment</a></li>
+            <li><a href="appointements.html" class="nav-item">Appointments</a></li>
+            <li><a href="#chatbot" class="nav-item">Reviews</a></li>
+            <li><a href="#logout" class="nav-item">Log out</a></li>
+        </ul>
+    </nav>
+
+    <section class="content-area" role="main">
+        <header class="top-bar">
+            <div class="user-profile" tabindex="0" role="button" aria-haspopup="true">
+                <img src="loginpng.png" alt="Logo" class="user-logo" />
+                <span class="user-name" id="username">Loading...</span>
+
+            </div>
+        </header>
+        <form id="upload-form" enctype="multipart/form-data" class="forminput">
+            <input type="file" id="file-input" name="file" accept=".json" required />
+            <button type="submit">Upload Metrics</button>
+        </form>
+
+        <section class="metrics-dashboard" aria-label="Patient Metrics">
+            <div class="metrics-grid">
+                <!-- Metric Cards -->
+                <article class="metric-card">
+                    <h2 class="metric-title">Chills</h2>
+                    <p class="metric-value" id="chills">0</p>
+                    <p class="metric-range">Safe: false</p>
+                </article>
+                <article class="metric-card">
+                    <h2 class="metric-title">Diastole BP</h2>
+                    <p class="metric-value" id="diastole">0</p>
+                    <p class="metric-range">Safe [60 - 80 mm Hg]</p>
+                </article>
+                <article class="metric-card">
+                    <h2 class="metric-title">Systole BP</h2>
+                    <p class="metric-value" id="systole">0</p>
+                    <p class="metric-range">Safe [90 - 120 mm Hg]</p>
+                </article>
+                <article class="metric-card">
+                    <h2 class="metric-title">Heart Rate</h2>
+                    <p class="metric-value" id="heartRate">0</p>
+                    <p class="metric-range">Safe [60 to 100 beats]</p>
+                </article>
+                <article class="metric-card">
+                    <h2 class="metric-title">Respiration Rate</h2>
+                    <p class="metric-value" id="respirationRate">0</p>
+                    <p class="metric-range">Safe [12-16 breaths/min]</p>
+                </article>
+                <article class="metric-card">
+                    <h2 class="metric-title">SpO2</h2>
+                    <p class="metric-value" id="spo2">0</p>
+                    <p class="metric-range">Range [95% or higher]</p>
+                </article>
+                <article class="metric-card">
+                    <h2 class="metric-title" >Blood Group</h2>
+                    <p class="metric-value" id="bloodGroup">0</p>
+                </article>
+                <article class="metric-card">
+                    <h2 class="metric-title">Temperature</h2>
+                    <p class="metric-value" id="temperature">0</p>
+                    <p class="metric-range">Range [97F to 99F]</p>
+                </article>
+                <article class="metric-card">
+                    <h2 class="metric-title">Ambulation</h2>
+                    <p class="metric-value" id="ambulation">0</p>
+                    <p class="metric-range">Values possible: True/False</p>
+                </article>
+                <article class="metric-card">
+                    <h2 class="metric-title">Fever History</h2>
+                    <p class="metric-value" id="feverHistory">0</p>
+                    <p class="metric-range">Values possible: Yes/No/Other</p>
+                </article>
+                <article class="metric-card">
+                    <h2 class="metric-title">BMI</h2>
+                    <p class="metric-value" id="bmi">0</p>
+                    <p class="metric-range">Range [18.5 to 24.9]</p>
+                </article>
+                <article class="metric-card">
+                    <h2 class="metric-title">FiO2</h2>
+                    <p class="metric-value" id="fio2">0</p>
+                    <p class="metric-range">Range [50 to 100]</p>
+                </article>
+            </div>
+
+            <section class="image-grid" role="region" aria-label="Image Grid Display">
+                <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/TEMP/0061edb4e0350ee0866128eeb37c535cf47ae8f418766162b115c6f274f55a79?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" class="grid-item grid-item-left" alt="Grid item 2" />
+                <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/TEMP/350639e5db5d9e2ccf4a8abee0f2dc12e9d6bda587bf919f2a5b26278597d9ea?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" class="grid-item grid-item-center" alt="Grid item 3" />
+                <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/TEMP/5bd9c6f1c012f3e29199ccbc2201d288b7ab2ed63e3c6a864c0a23f21afe7122?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" class="grid-item grid-item-right" alt="Grid item 4" />
+                <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/TEMP/ff4e7e45a5bc26e8265b0cd81cf734d15173e09c27eb1a79a5e2d77227e944af?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" class="grid-item grid-item-end" alt="Grid item 5" />
+                <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/TEMP/f00570362f831d36c7add52cb097be4db0164e420ed1237c8c9f3ada7aef19e0?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" class="grid-item grid-item-offset" alt="Grid item 6" />
+                <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/TEMP/f5d714964ed8f2949df0799b9ce9e6937acf932deea6eb5f3e42c51538ed4292?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" class="grid-item grid-item-center" alt="Grid item 7" />
+                <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/TEMP/c624ce98b57e084af58c156c3a26b6ad5c84ad04f3fa9c73ab6194ac2880be7e?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" class="grid-item grid-item-right" alt="Grid item 8" />
+                <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/TEMP/6c70c98b9955a3c44ed297c49286ab42f55ba70648db846411e8cd97dd339b03?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" class="grid-item grid-item-end" alt="Grid item 9" />
+                <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/TEMP/6645db761dc77edeaf4972de65547bdb79b7bccae3fb91cea46bc23576e60c7b?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" class="grid-item grid-item-offset" alt="Grid item 10" />
+                <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/TEMP/5a6631e27e330e09c7bd5745f6fe39908d2d947820d0000bd320c1a2faa09fea?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" class="grid-item grid-item-center" alt="Grid item 11" />
+                <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/TEMP/5c47be71f970b632db199fe94a044911175caff17b17a1449c655534c7a54141?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" class="grid-item grid-item-right" alt="Grid item 12" />
+                <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets/TEMP/f00570362f831d36c7add52cb097be4db0164e420ed1237c8c9f3ada7aef19e0?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" class="grid-item grid-item-end" alt="Grid item 13" />
+            </section>
+        </section>
+    </section>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const token = localStorage.getItem('token'); // Retrieve token stored during login
+                if (!token) {
+                    return window.location.href = '/login'; // Redirect to login if no token
+                }
+    
+                const response = await fetch('/api/user', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+    
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('username').textContent = data.name;
+                } else {
+                    console.error('Failed to load user data');
+                    window.location.href = '/login'; // Redirect to login on failure
+                }
+            } catch (error) {
+                console.error('Error fetching user data:', error);
+                window.location.href = '/login'; // Redirect to login on error
+            }
+        });
+
+        document.getElementById('upload-form').addEventListener('submit', async function (event) {
+            event.preventDefault();
+    
+            const formData = new FormData();
+            const fileInput = document.getElementById('file-input');
+            formData.append('file', fileInput.files[0]);
+    
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData,
+                });
+    
+                if (response.ok) {
+                    const data = await response.json();
+                    updateMetrics(data);
+                } else {
+                    alert('File upload failed.');
+                }
+            } catch (error) {
+                console.error('Error uploading file:', error);
+            }
+        });
+    
+        function updateMetrics(data) {
+            const keys = Object.keys(data);
+            keys.forEach((key) => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = data[key];
+                }
+            });
+        }
+        
+        
+    </script>
+    
+</main>
+
+
+

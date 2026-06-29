@@ -1,0 +1,105 @@
+<main class="login-container">
+    <link rel="stylesheet" href="login.css">
+    <div class="main-wrapper">
+        <img class="background-image" src="https://cdn.builder.io/api/v1/image/assets/TEMP/4f45ab6e7aa37216baa954e1772561765365f5c4ac36193105aff168a35ebdca?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" alt="Background Image" />
+        <div class="content-container">
+            <div class="two-column-layout">
+                <div class="image-column">
+                    <img class="decorative-image" src="https://cdn.builder.io/api/v1/image/assets/TEMP/25424ff5e7590ef2a2e008093c723e9cdb23e76078af21585b1af4543b514ea6?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" alt="Decorative Image" />
+                </div>
+                <div class="form-column">
+                    <form class="login-form-wrapper" action="/login" method="post" id="loginForm">
+                        <div class="login-form" role="form">
+                            <h1 class="login-title">Login</h1>
+
+                            <!-- Dropdown for selecting Role -->
+                            <label for="role" class="visually-hidden">Select Role</label>
+                            <select id="role" name="role" class="role-select" aria-required="true" required>
+                                <option value="doctor">Login as Doctor</option>
+                                <option value="patient">Login as Patient</option>
+                            </select>
+
+                            <label for="email" class="visually-hidden">Email Address</label>
+                            <input type="email" id="email" name="email" class="input-field" placeholder="Email Address" required aria-required="true" />
+
+                            <label for="password" class="visually-hidden">Password</label>
+                            <input type="password" id="password" name="password" class="input-field" placeholder="Password" required aria-required="true" />
+
+                            <div class="remember-password-container">
+                                <input type="checkbox" id="remember" class="checkbox-custom" />
+                                <label for="remember">Remember Password</label>
+                            </div>
+
+                            <button type="submit" class="submit-button">Login</button>
+
+                            <a href="#" class="forgot-password-link">Forgot Password?</a>
+
+                            <div class="signup-container">
+                                <span class="signup-text">Don't have an account?</span>
+                                <a href="signup.html" class="signup-link">Sign up</a>
+                            </div>
+
+                            <!-- Error message container -->
+                            <div id="error-message" class="error-message" style="color: red; display: none;" aria-live="assertive">
+                                User not found. Please check your email or sign up.
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // Display error message if present in the query parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('error')) {
+        document.getElementById('error-message').style.display = 'block';
+    }
+
+    // Handle form submission
+    const form = document.querySelector('form');
+    form.addEventListener('submit', async function(event) {
+        event.preventDefault(); // Prevent default form submission
+
+        // Get form values
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const role = document.getElementById('role').value;
+
+        // Validate that role is selected
+        if (!role) {
+            alert('Please select a role to proceed.');
+            return;
+        }
+
+        try {
+            // Send login request to the server
+            const response = await fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, role })
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                // Store token in localStorage
+                localStorage.setItem('token', data.token);
+
+                // Redirect to the dashboard
+                window.location.href = '/dashboard.html';
+            } else {
+                // Display error message
+                alert(data.error || 'Login failed. Please try again.');
+            }
+        } catch (error) {
+            console.error('Error during login:', error);
+            alert('An unexpected error occurred. Please try again later.');
+        }
+    });
+</script>
+
+
+

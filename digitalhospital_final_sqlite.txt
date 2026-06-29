@@ -1,0 +1,5 @@
+-- Copy and run this full script in SQLiteStudio
+.read digitalhospital.sql
+
+-- If .read is not available in your environment, open digitalhospital.sql
+-- and run all statements directly.

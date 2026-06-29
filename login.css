@@ -1,0 +1,203 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    box-sizing: border-box;
+    height: 100%;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-container {
+    background-color: rgba(56, 81, 146, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-grow: 1;
+}
+
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 5%;
+    min-height: 100vh;
+}
+
+.background-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.content-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.two-column-layout {
+    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.image-column {
+    width: 45%;
+}
+
+.decorative-image {
+    aspect-ratio: 1;
+    object-fit: contain;
+    object-position: center;
+    width: 100%;
+    box-shadow: -20px 17px 9px rgba(0, 0, 0, 0.25);
+    margin-top: 20px;
+}
+
+.form-column {
+    width: 45%;
+}
+
+.login-form-wrapper {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    font: 400 1.5rem 'Itim', sans-serif;
+}
+
+.login-form {
+    border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.4);
+    box-shadow: -15px 15px 15px rgba(0, 0, 0, 0.25);
+    padding: 20px;
+    text-align: center;
+}
+
+.login-title {
+    color: rgba(109, 48, 212, 1);
+    font-size: 2rem;
+}
+
+.input-field {
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.37);
+    box-shadow: -7px 7px 11px 1px rgba(0, 0, 0, 0.25);
+    border: 2px solid rgba(109, 48, 212, 1);
+    width: 100%;
+    color: black; /* Make text black */
+    font-weight: bold; /* Make text bold */
+    padding: 10px;
+    margin-top: 20px;
+    font-size: 1rem;
+}
+
+
+/* Dropdown style */
+.role-select {
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.37);
+    box-shadow: -7px 7px 11px 1px rgba(0, 0, 0, 0.25);
+    border: 2px solid rgba(109, 48, 212, 1);
+    width: 100%;
+    color: black;
+    font-weight: bold;
+    padding: 10px;
+    margin-top: 20px;
+    font-size: 1rem;
+}
+
+.remember-password-container {
+    align-self: start;
+    display: flex;
+    margin-top: 20px;
+    gap: 10px;
+    color: rgba(105, 34, 223, 1);
+    font-size: 0.9rem;
+}
+
+.checkbox-custom {
+    width: 20px;
+    height: 20px;
+}
+
+.submit-button {
+    border-radius: 30px;
+    background-color: rgba(109, 48, 212, 1);
+    margin-top: 20px;
+    width: 200px;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 1);
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.forgot-password-link {
+    color: rgba(0, 0, 0, 1);
+    margin-top: 15px;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.signup-container {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.signup-text {
+    color: rgba(0, 0, 0, 1);
+    font-size: 0.9rem;
+}
+
+.signup-link {
+    color: rgba(105, 34, 223, 1);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .main-wrapper {
+        padding: 10px;
+    }
+
+    .two-column-layout {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .image-column, .form-column {
+        width: 100%;
+    }
+
+    .decorative-image {
+        margin-top: 10px;
+    }
+
+    .login-title {
+        font-size: 1.5rem;
+    }
+
+    .input-field, .role-select {
+        margin-top: 15px;
+    }
+
+    .submit-button {
+        font-size: 1rem;
+        padding: 10px;
+    }
+}

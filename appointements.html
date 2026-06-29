@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointments</title>
+  <link rel="stylesheet" href="appointements.css">
+</head>
+<body>
+    <section class="dashboard-container">
+   
+
+        <nav class="sidebar" role="navigation" aria-label="Main navigation">
+            <ul class="nav-list">
+                <div class="logo-container">
+                    <img src="https://cdn.builder.io/api/v1/image/assets/TEMP/23092ab55f766e181abb6964d0b3f22313a23369777c962ca5f52dc602ae1377?placeholderIfAbsent=true&apiKey=c7ba4e03b2b746a896422bca552fd770" alt="Digital Hospital Logo" class="logo" />
+                    <span class="brand-name">Digital Hospital</span>
+                  </div>
+                <li><a href="dashboard.html" class="nav-item active">Dashboard</a></li>
+                <li><a href="treatements.html" class="nav-item">Treatment</a></li>
+                <li><a href="appointements.html" class="nav-item">Appointments</a></li>
+                <li><a href="#chatbot" class="nav-item">Reviews</a></li>
+                <li><a href="#logout" class="nav-item">Log out</a></li>
+            </ul>
+        </nav>
+    
+        
+     
+        
+        
+    </section>
+  <section class="content-area">
+    <h1>Book Your Appointment</h1>
+
+    <!-- Search Section -->
+    <div class="search-container">
+      <input type="text" id="search-doctor" placeholder="Search by doctor's name or specialty" />
+      <button onclick="searchDoctor()">Search</button>
+    </div>
+
+    <div id="search-results" class="results-container">
+      <!-- Search results will appear here -->
+    </div>
+
+    <!-- Appointment Modal -->
+    <div id="appointment-modal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Book Appointment</h2>
+        <label for="appointment-date">Date:</label>
+        <input type="date" id="appointment-date" required>
+        <label for="appointment-time">Time:</label>
+        <input type="time" id="appointment-time" required>
+        <button onclick="confirmAppointment()">Confirm</button>
+      </div>
+    </div>
+
+    <!-- Your Appointments Section -->
+    <section id="your-appointments" class="appointments-container">
+      <h2>Your Appointments</h2>
+      <button onclick="loadAppointments()">View Appointments</button>
+      <div id="appointments-list">
+        <!-- User's appointments will appear here -->
+      </div>
+    </section>
+  </section>
+
+  <script>
+    let selectedDoctorId = null;
+
+    // Search doctors by name or specialty
+    async function searchDoctor() {
+      const query = document.getElementById('search-doctor').value.trim();
+      if (!query) {
+        alert("Please enter a search query.");
+        return;
+      }
+
+      try {
+        const response = await fetch(`/search-doctors?query=${encodeURIComponent(query)}`);
+        const doctors = await response.json();
+
+        const resultsContainer = document.getElementById('search-results');
+        resultsContainer.innerHTML = '';
+
+        if (doctors.length === 0) {
+          resultsContainer.innerHTML = '<p>No doctors found.</p>';
+          return;
+        }
+
+        doctors.forEach(doctor => {
+          const doctorDiv = document.createElement('div');
+          doctorDiv.className = 'doctor-item';
+          doctorDiv.innerHTML = `
+            <p>Dr. ${doctor.username} - Specialty: ${doctor.specialty}</p>
+            <button onclick="openModal(${doctor.doctor_id})">Book Appointment</button>
+          `;
+          resultsContainer.appendChild(doctorDiv);
+        });
+      } catch (error) {
+        console.error('Error fetching doctors:', error);
+        alert('Unable to fetch doctors. Please try again later.');
+      }
+    }
+
+    // Open the modal to book an appointment
+    function openModal(doctorId) {
+        console.log('Opening modal for doctor ID:', doctorId);  // Ensure this logs when you click the button
+        selectedDoctorId = doctorId;
+        document.getElementById('appointment-modal').classList.add('show');
+      }
+      
+
+    // Close the modal
+    function closeModal() {
+        console.log('Closing modal');
+        selectedDoctorId = null;
+        document.getElementById('appointment-modal').classList.remove('show');
+      }
+      
+
+    // Confirm the appointment and send the data to the server
+    async function confirmAppointment() {
+        const date = document.getElementById('appointment-date').value;
+        const time = document.getElementById('appointment-time').value;
+        const token = localStorage.getItem('token'); // Assuming token is stored in localStorage
+    
+        if (!date || !time) {
+            alert('Please select both date and time.');
+            return;
+        }
+    
+        if (!token) {
+            alert('You are not logged in. Please log in to book an appointment.');
+            return;
+        }
+    
+        try {
+            console.log('Booking appointment:', { doctorId: selectedDoctorId, date, time });
+    
+            // Ensure selectedDoctorId is not undefined
+            if (selectedDoctorId === null || selectedDoctorId === undefined) {
+                alert('Doctor ID is missing. Please select a doctor.');
+                return;
+            }
+    
+            const response = await fetch('/book-appointment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}` // Include the token here
+                },
+                body: JSON.stringify({ doctorId: selectedDoctorId, date, time })
+            });
+    
+            const result = await response.json();
+            if (response.ok) {
+                alert(result.message);
+                closeModal();
+            } else {
+                alert(result.error || 'Failed to book appointment.');
+            }
+        } catch (error) {
+            console.error('Error booking appointment:', error);
+            alert('Failed to book appointment. Please try again later.');
+        }
+    }
+    
+    
+      
+
+    // Load user's appointments
+    async function loadAppointments() {
+        const token = localStorage.getItem('token'); // Retrieve the token from localStorage
+
+        if (!token) {
+            alert('You need to log in to view your appointments.');
+            return;
+        }
+
+        try {
+            const response = await fetch('/your-appointments', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                alert(errorData.error || 'Failed to fetch appointments.');
+                return;
+            }
+
+            const appointments = await response.json();
+            const appointmentsList = document.getElementById('appointments-list');
+            appointmentsList.innerHTML = '';
+
+            if (appointments.length === 0) {
+                appointmentsList.innerHTML = '<p>No appointments found.</p>';
+                return;
+            }
+
+            appointments.forEach(appointment => {
+                const appointmentDiv = document.createElement('div');
+                appointmentDiv.className = 'appointment-item';
+                appointmentDiv.innerHTML = `
+                    <p>
+                        Appointment with Dr. ${appointment.doctorName}<br>
+                        Date: ${appointment.date}<br>
+                        Time: ${appointment.time}<br>
+                        Status: ${appointment.status}
+                    </p>
+                `;
+                appointmentsList.appendChild(appointmentDiv);
+            });
+        } catch (error) {
+            console.error('Error loading appointments:', error);
+            alert('Unable to load appointments. Please try again later.');
+        }
+    }
+    
+  </script>
+</body>
+</html>

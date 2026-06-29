@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Page</title>
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+  <div class="register-wrapper">
+    <form class="registration-container" action="/register" method="POST">
+      <h1 class="registration-title">Register</h1>
+
+      <!-- Toggle Button -->
+      <div class="form-row">
+        <select id="registerType" name="role" class="form-field">
+          <option value="patient" selected>Patient</option>
+          <option value="doctor">Doctor</option>
+        </select>
+      </div>
+
+      <!-- Common Fields -->
+      <div class="form-row">
+        <label for="fullName" class="visually-hidden">Full Name</label>
+        <input type="text" id="fullName" name="username" class="form-field" placeholder="Full Name" required aria-required="true">
+
+        <label for="email" class="visually-hidden">Email address</label>
+        <input type="email" id="email" name="email" class="form-field" placeholder="Email address" required aria-required="true">
+      </div>
+
+      <div class="form-row">
+        <label for="address" class="visually-hidden">Address</label>
+        <input type="text" id="address" name="address" class="form-field" placeholder="Address" required aria-required="true">
+
+        <label for="phone" class="visually-hidden">Phone No.</label>
+        <input type="tel" id="phone" name="phone_number" class="form-field" placeholder="Phone No." required aria-required="true">
+      </div>
+
+      <div class="form-row">
+        <label for="password" class="visually-hidden">Password</label>
+        <input type="password" id="password" name="password" class="form-field" placeholder="Password" required aria-required="true">
+
+        <label for="confirmPassword" class="visually-hidden">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" class="form-field" placeholder="Confirm Password" required aria-required="true">
+      </div>
+      <!-- Doctor-Specific Fields -->
+      <div id="doctorFields" style="display: none;">
+        <div class="form-row">
+          <label for="specialty" class="visually-hidden">Specialty</label>
+          <input type="text" id="specialty" name="specialty" class="form-field" placeholder="Specialty">
+        </div>
+
+        <div class="form-row">
+          <label for="licenseNumber" class="visually-hidden">License Number</label>
+          <input type="text" id="licenseNumber" name="licenseNumber" class="form-field" placeholder="License Number">
+        </div>
+      </div>
+
+      <button type="submit" class="submit-button">Register</button>
+
+      <div class="login-prompt">
+        <span class="login-text">Already have an account?</span>
+        <a href="login.html" class="login-link" tabindex="0">Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Toggle visibility of Doctor fields based on selection
+    const registerType = document.getElementById('registerType');
+    const doctorFields = document.getElementById('doctorFields');
+
+    registerType.addEventListener('change', () => {
+      if (registerType.value === 'doctor') {
+        doctorFields.style.display = 'block';
+      } else {
+        doctorFields.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

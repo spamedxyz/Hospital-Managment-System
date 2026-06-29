@@ -1,0 +1,44 @@
+SQLITESTUDIO PRACTICAL SCREENSHOT CHECKLIST
+
+Take screenshots in this exact order and paste in PPT/Word:
+
+1) Open SQLiteStudio and create/open database file
+   Screenshot name: 01_database_open.png
+
+2) Run PRAGMA foreign_keys = ON;
+   Screenshot name: 02_foreign_keys_on.png
+
+3) Execute CREATE TABLE statements from digitalhospital.sql
+   Screenshot name: 03_tables_created.png
+
+4) Expand database tree to show all 7 tables
+   Screenshot name: 04_table_list.png
+
+5) Run sample INSERT statements
+   Screenshot name: 05_sample_data_inserted.png
+
+6) Query Use Case 1 and capture output grid
+   Screenshot name: 06_usecase1_result.png
+
+7) Query Use Case 2 and capture output grid
+   Screenshot name: 07_usecase2_result.png
+
+8) Query Use Case 3 and capture output grid
+   Screenshot name: 08_usecase3_result.png
+
+9) Run Use Case 4 UPDATE statements
+   Screenshot name: 09_usecase4_update.png
+
+10) Run verification SELECT for Use Case 4
+    Screenshot name: 10_usecase4_verify.png
+
+11) Optional: Show indexes in schema browser
+    Screenshot name: 11_indexes.png
+
+12) Optional: Export result set (CSV/Excel) for submission packet
+    Screenshot name: 12_export_result.png
+
+Tips:
+- Keep SQL editor and output panel visible in each screenshot.
+- Show the exact query text and output rows in one frame.
+- Use zoom 110%-125% so text is readable in presentation.

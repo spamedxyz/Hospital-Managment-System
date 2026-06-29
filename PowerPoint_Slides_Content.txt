@@ -1,0 +1,116 @@
+SLIDE 1: Title
+Digital Hospital Management System
+Final Database Project (SQLite)
+Student Name:
+Course:
+Date:
+
+SLIDE 2: Project Overview
+- Built a hospital database in SQLite
+- Tracks doctors, patients, appointments, records, and payments
+- Focus on normalized design and referential integrity
+
+SLIDE 3: Problem Statement
+- Manual hospital records are hard to maintain
+- Need structured data for scheduling, treatment history, and billing
+- Need easy query-based retrieval for operations
+
+SLIDE 4: Objectives
+- Design at least 4+ related tables (implemented 7)
+- Apply normalization
+- Enforce referential integrity
+- Demonstrate practical SQL use cases
+
+SLIDE 5: Database Tables
+- Users
+- Departments
+- Doctors
+- Patients
+- Appointments
+- MedicalRecords
+- Payments
+
+SLIDE 6: ER Diagram (Before/After Normalization)
+- Show initial shallow structure (Users, Doctors, Patients, Appointments)
+- Show final normalized ER diagram with Departments, MedicalRecords, Payments
+- Mention reduced redundancy and better integrity
+
+SLIDE 7: Referential Integrity Constraints
+- Doctors.user_id -> Users.user_id
+- Patients.user_id -> Users.user_id
+- Doctors.department_id -> Departments.department_id
+- Appointments.patient_id -> Patients.patient_id
+- Appointments.doctor_id -> Doctors.doctor_id
+- MedicalRecords.appointment_id -> Appointments.appointment_id (1:1)
+- Payments.appointment_id -> Appointments.appointment_id (1:1)
+
+SLIDE 8: Indexes and Data Rules
+- Unique constraints on username, email, license number, and one appointment per same slot
+- CHECK constraints for role, status, blood group, payment_method, payment_status
+- Indexes on role, department, and appointment lookup columns
+
+SLIDE 9: Use Case 1 (Query + Output Screenshot)
+Scenario:
+Patient retrieves all scheduled appointments with doctor and department.
+SQL:
+SELECT a.appointment_id, a.appointment_date, a.appointment_time, a.status,
+       u.username AS doctor_name, dep.department_name
+FROM Appointments a
+JOIN Doctors d ON a.doctor_id = d.doctor_id
+JOIN Users u ON d.user_id = u.user_id
+JOIN Departments dep ON d.department_id = dep.department_id
+WHERE a.patient_id = 1
+ORDER BY a.appointment_date, a.appointment_time;
+
+SLIDE 10: Use Case 2 (Query + Output Screenshot)
+Scenario:
+Admin sees doctor-wise appointment workload.
+SQL:
+SELECT u.username AS doctor_name, dep.department_name,
+       COUNT(a.appointment_id) AS total_appointments
+FROM Doctors d
+JOIN Users u ON d.user_id = u.user_id
+JOIN Departments dep ON d.department_id = dep.department_id
+LEFT JOIN Appointments a ON d.doctor_id = a.doctor_id
+GROUP BY d.doctor_id
+ORDER BY total_appointments DESC;
+
+SLIDE 11: Use Case 3 (Query + Output Screenshot)
+Scenario:
+Finance checks paid revenue by department.
+SQL:
+SELECT dep.department_name,
+       ROUND(SUM(CASE WHEN p.payment_status = 'paid' THEN p.amount ELSE 0 END), 2) AS total_revenue
+FROM Departments dep
+JOIN Doctors d ON dep.department_id = d.department_id
+JOIN Appointments a ON d.doctor_id = a.doctor_id
+JOIN Payments p ON a.appointment_id = p.appointment_id
+GROUP BY dep.department_id
+ORDER BY total_revenue DESC;
+
+SLIDE 12: Use Case 4 (Update + Verification Screenshot)
+Scenario:
+Reception marks appointment completed and payment paid.
+SQL:
+UPDATE Appointments
+SET status = 'completed'
+WHERE appointment_id = 2;
+
+UPDATE Payments
+SET payment_status = 'paid',
+    paid_at = CURRENT_TIMESTAMP
+WHERE appointment_id = 2;
+
+SLIDE 13: Practical SQLiteStudio Screenshots
+- Create table execution
+- Insert sample data
+- Query result grids for use cases
+- Update query and verification result
+
+SLIDE 14: Conclusion
+- Project meets requirements with normalized design
+- Realistic healthcare use cases demonstrated
+- SQLite implementation ready for future UI integration
+
+SLIDE 15: Q&A
+Thank you.
